@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Placement Prediction</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+        }
+
+        /* Navigation Bar */
+        nav{
+            background:#0d6efd;
+            color:white;
+            padding:15px 50px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        nav h2{
+            color:white;
+        }
+
+        nav ul{
+            list-style:none;
+            display:flex;
+            gap:20px;
+        }
+
+        nav ul li a{
+            color:white;
+            text-decoration:none;
+            font-weight:bold;
+        }
+
+        nav ul li a:hover{
+            text-decoration:underline;
+        }
+
+        /* Main Container */
+        .container{
+            width:90%;
+            max-width:900px;
+            margin:40px auto;
+            background:white;
+            padding:30px;
+            border-radius:12px;
+            box-shadow:0px 5px 15px rgba(0,0,0,0.2);
+        }
+
+        h1{
+            text-align:center;
+            color:#0d6efd;
+            margin-bottom:10px;
+        }
+
+        p{
+            text-align:center;
+            color:#555;
+            margin-bottom:30px;
+        }
+
+        .form-grid{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:20px;
+        }
+
+        .form-group{
+            display:flex;
+            flex-direction:column;
+        }
+
+        label{
+            margin-bottom:5px;
+            font-weight:bold;
+        }
+
+        input, select{
+            padding:10px;
+            border:1px solid #ccc;
+            border-radius:6px;
+            font-size:16px;
+        }
+
+        .btn{
+            width:100%;
+            padding:12px;
+            background:#0d6efd;
+            color:white;
+            border:none;
+            border-radius:6px;
+            font-size:18px;
+            cursor:pointer;
+            margin-top:25px;
+        }
+
+        .btn:hover{
+            background:#084298;
+        }
+
+        footer{
+            text-align:center;
+            padding:20px;
+            margin-top:30px;
+            background:#0d6efd;
+            color:white;
+        }
+
+        @media(max-width:768px){
+            .form-grid{
+                grid-template-columns:1fr;
+            }
+
+            nav{
+                flex-direction:column;
+                gap:10px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+
+<nav>
+
+<h2>Placement Predictor</h2>
+
+<ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/about">About</a></li>
+    <li><a href="/contact">Contact</a></li>
+</ul>
+
+</nav>
+
+<!-- Main Form -->
+
+<div class="container">
+
+<h1>Student Placement Prediction</h1>
+
+<p>Enter the student's academic details to predict placement status.</p>
+
+<form action="/predict" method="POST">
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>CGPA</label>
+<input type="number" step="0.01" name="CGPA" placeholder="Enter CGPA" required>
+</div>
+
+<div class="form-group">
+<label>Internships</label>
+<input type="number" name="Internships" placeholder="Enter internships" required>
+</div>
+
+<div class="form-group">
+<label>Projects</label>
+<input type="number" name="Projects" placeholder="Enter projects" required>
+</div>
+
+<div class="form-group">
+<label>Workshops / Certifications</label>
+<input type="number" name="Workshops_Certifications" placeholder="Enter workshops" required>
+</div>
+
+<div class="form-group">
+<label>Aptitude Test Score</label>
+<input type="number" name="AptitudeTestScore" placeholder="Enter aptitude score" required>
+</div>
+
+<div class="form-group">
+<label>Soft Skills Rating</label>
+<input type="number" name="SoftSkillsRating" placeholder="Enter rating" required>
+</div>
+
+<div class="form-group">
+<label>Extracurricular Activities</label>
+<select name="ExtracurricularActivities">
+    <option value="1">Yes</option>
+    <option value="0">No</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Placement Training</label>
+<select name="PlacementTraining">
+    <option value="1">Yes</option>
+    <option value="0">No</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>SSC Marks (%)</label>
+<input type="number" step="0.01" name="SSC_Marks" placeholder="Enter SSC marks" required>
+</div>
+
+<div class="form-group">
+<label>HSC Marks (%)</label>
+<input type="number" step="0.01" name="HSC_Marks" placeholder="Enter HSC marks" required>
+</div>
+
+</div>
+
+<button class="btn" type="submit">Predict Placement</button>
+
+</form>
+
+</div>
+
+<footer>
+    © 2026 Student Placement Prediction | Machine Learning Project
+</footer>
+
+</body>
+</html>
